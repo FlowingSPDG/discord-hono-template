@@ -1,0 +1,35 @@
+{
+  "name": "discord-hono-template",
+  "version": "0.0.0",
+  "description": "GitHub template: Discord bot on Cloudflare Workers (discord-hono, D1, Drizzle, Wrangler, dotenvx, GitHub Actions)",
+  "type": "module",
+  "scripts": {
+    "dev": "npx @dotenvx/dotenvx run -f .env.dev -- wrangler dev --env dev --remote",
+    "deploy:dev": "npx @dotenvx/dotenvx run -f .env.dev -- wrangler deploy --env dev",
+    "deploy:prod": "npx @dotenvx/dotenvx run -f .env.prod -- wrangler deploy --env prod",
+    "register:dev": "tsc -p tsconfig.register.json && npx @dotenvx/dotenvx run -f .env.dev -- node dist/register.js",
+    "register:prod": "tsc -p tsconfig.register.json && npx @dotenvx/dotenvx run -f .env.prod -- node dist/register.js",
+    "secrets:put:dev": "npx @dotenvx/dotenvx run -f .env.dev -- node scripts/wrangler-secrets-put.js dev",
+    "secrets:put:prod": "npx @dotenvx/dotenvx run -f .env.prod -- node scripts/wrangler-secrets-put.js prod",
+    "db:generate": "drizzle-kit generate",
+    "db:migrate:dev": "npx @dotenvx/dotenvx run -f .env.dev -- wrangler d1 migrations apply discord-hono-template-dev --remote --env dev",
+    "db:migrate:prod": "npx @dotenvx/dotenvx run -f .env.prod -- wrangler d1 migrations apply discord-hono-template-prod --remote --env prod",
+    "db:migrate:local": "npx @dotenvx/dotenvx run -f .env.dev -- wrangler d1 migrations apply discord-hono-template-dev --local --env dev",
+    "typecheck": "tsc --noEmit",
+    "typecheck:register": "tsc -p tsconfig.register.json --noEmit",
+    "types": "wrangler types --include-runtime false"
+  },
+  "dependencies": {
+    "@dotenvx/dotenvx": "^1.55.1",
+    "discord-api-types": "^0.37.119",
+    "discord-hono": "^0.10.2",
+    "drizzle-orm": "^0.41.0"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^4.20260404.1",
+    "@types/node": "^22.13.10",
+    "drizzle-kit": "^0.30.4",
+    "typescript": "^5.8.2",
+    "wrangler": "^4.73.0"
+  }
+}
