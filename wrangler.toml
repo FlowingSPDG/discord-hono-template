@@ -1,0 +1,49 @@
+name = "discord-hono-template"
+main = "src/index.ts"
+compatibility_date = "2025-01-01"
+
+# Replace with your account id (`npx wrangler whoami`).
+account_id = "00000000000000000000000000000000"
+
+[observability]
+enabled = true
+head_sampling_rate = 0.1
+
+# ============================================================
+# Dev — create D1 + KV in dashboard, then paste ids here.
+# If you rename database_name, update package.json db:migrate:* and .github/workflows/deploy.yml
+# ============================================================
+[env.dev]
+name = "discord-hono-template-dev"
+
+[[env.dev.d1_databases]]
+binding = "DB"
+database_name = "discord-hono-template-dev"
+database_id = "00000000-0000-0000-0000-000000000001"
+migrations_dir = "drizzle/migrations"
+
+[[env.dev.kv_namespaces]]
+binding = "KV"
+id = "00000000000000000000000000000001"
+
+[env.dev.vars]
+GUILD_ID = "0000000000000000000"
+
+# ============================================================
+# Production
+# ============================================================
+[env.prod]
+name = "discord-hono-template-prod"
+
+[[env.prod.d1_databases]]
+binding = "DB"
+database_name = "discord-hono-template-prod"
+database_id = "00000000-0000-0000-0000-000000000002"
+migrations_dir = "drizzle/migrations"
+
+[[env.prod.kv_namespaces]]
+binding = "KV"
+id = "00000000000000000000000000000002"
+
+[env.prod.vars]
+GUILD_ID = "0000000000000000000"
